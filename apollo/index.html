@@ -20,6 +20,7 @@
   #hud .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
   #hud .row button,#hud .row a{font:inherit;font-size:12px;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(239,231,224,.24);border-radius:999px;padding:5px 11px;cursor:pointer;text-decoration:none;line-height:1.3}
   #hud .row button:hover,#hud .row a:hover{border-color:#f0a23c}
+  #hud .row .off{font-size:12px;background:rgba(255,255,255,.04);border:1px solid rgba(239,231,224,.14);border-radius:999px;padding:5px 11px;line-height:1.3;opacity:.45;cursor:default;user-select:none}   /* この夜の街を見る: いまは押せない（持ち主の希望、2026-11-28） */
   #hud .cr{color:#8f847b;font-size:10.5px;margin-top:6px;line-height:1.5}
   #hud.min #nt,#hud.min #nb,#hud.min .cr{display:none}
   @media (max-width:640px){#hud{font-size:11.5px;padding:7px 10px 8px}#nb{max-height:3.1em}}
@@ -87,7 +88,7 @@
   <div class="hd"><b>APOLLO BASE</b><span id="fps"></span></div>
   <div id="tip"></div>
   <div id="nd">—</div><div id="nt"></div><div id="nb"></div>
-  <div class="row"><button type="button" id="bnext">別の夜にする</button><a id="bmap" href="../map.html?v=apollo">この夜の街を見る</a><button type="button" id="bhide" aria-expanded="true">たたむ</button></div>
+  <div class="row"><button type="button" id="bnext">別の夜にする</button><span id="bmap" class="off" aria-disabled="true" title="いまは押せません">この夜の街を見る</span><button type="button" id="bhide" aria-expanded="true">たたむ</button></div>
   <div class="cr" id="cr">閉店間際（2019〜2022年）の写真・動画・来場者の記録から組んだ再現です。寸法と床の段・階段の形は、店内の3Dスキャンから（内装の細部は推測）。素材 Poly Haven（CC0）</div>
 </div>
 <div id="joy" hidden><i></i></div>
