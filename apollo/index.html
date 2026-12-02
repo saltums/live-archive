@@ -1045,7 +1045,13 @@ function setNight(e) { if (!e) return; night = e;
 const pickNight = () => { const l = EVENTS.filter(e => e.b.length >= 2); return l[(Math.random() * l.length) | 0] || EVENTS[0]; };
 // その夜がなければ、いちばん近い夜
 const fromHash = () => { const m = location.hash.match(/^#d-(\d{4}-\d\d-\d\d)$/); if (!m || !EVENTS.length) return null; const t = Date.parse(m[1]); return EVENTS.find(e => e.d === m[1]) || EVENTS.reduce((a, e) => Math.abs(Date.parse(e.d) - t) < Math.abs(Date.parse(a.d) - t) ? e : a); };
-setNight(fromHash() || EVENTS.find(e => e.d === "2016-08-14") || pickNight());
+// 最初は「今日と同じ月日」の夜（いちばん新しい年。出演者の載っている夜を優先）。その月日に公演がなければ、月日がいちばん近い夜
+const todayNight = () => { if (!EVENTS.length) return null; const n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate(), mdOf = d => +d.slice(5, 7) * 100 + +d.slice(8, 10);
+  const same = EVENTS.filter(e => e.d.slice(5) === String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"));
+  if (same.length) return [...same].reverse().find(e => e.b.length) || same[same.length - 1];
+  const doy = v => Math.floor(v / 100) * 31 + v % 100, gap = e => { const a = Math.abs(doy(mdOf(e.d)) - doy(md)); return Math.min(a, 372 - a); };
+  return EVENTS.reduce((a, e) => gap(e) < gap(a) || (gap(e) === gap(a) && e.d > a.d) ? e : a); };
+setNight(fromHash() || todayNight() || pickNight());
 addEventListener("hashchange", () => { const e = fromHash(); if (e) setNight(e); });
 $("#bnext").addEventListener("click", () => setNight(pickNight()));
 $("#bhide").addEventListener("click", () => { const off = $("#hud").classList.toggle("min"); $("#bhide").textContent = off ? "ひらく" : "たたむ"; $("#bhide").setAttribute("aria-expanded", String(!off)); });
