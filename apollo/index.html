@@ -1169,11 +1169,11 @@ function shareText(e) { const ps = []; let len = 0; for (const p of e.b || []) {
   return `${e.d.replace(/-/g, ".")} ${SHARE.venue(e.d)}${e.t ? "「" + shrCut(e.t, 30) + "」" : ""}${ps.length ? "\n" + ps.join("／") + ((e.b || []).length > ps.length ? " ほか" : "") : ""}`; }
 function openShare(e) { if (!e) return; const url = SHARE.url + e.d, text = shareText(e);
   $("#shrT").innerHTML = bkEsc(text) + `\n<small>#${SHARE.tag}\n${bkEsc(url)}</small>`; $("#shrU").value = url; shrEl.dataset.text = text;
-  $("#shrX").href = "https://x.com/intent/tweet?" + new URLSearchParams({ text, url, hashtags: SHARE.tag });
+  $("#shrX").href = "https://x.com/intent/tweet?" + new URLSearchParams({ text: text + "\n#" + SHARE.tag + "\n" + url });   // リンクは必ず改行してから（url を別に渡すと、X は文のすぐ後ろに続けてしまう）
   $("#shrN").hidden = !navigator.share; $("#shrC").textContent = "リンクをコピー"; shrEl.hidden = false; keys.clear(); walkTo = null; $("#shrX").focus({ preventScroll: true }); }
 const closeShare = () => { shrEl.hidden = true; };
 $("#shrQ").onclick = closeShare; shrEl.addEventListener("click", e => { if (e.target === shrEl) closeShare(); });
-$("#shrN").onclick = () => navigator.share({ title: document.title, text: shrEl.dataset.text + "\n#" + SHARE.tag, url: $("#shrU").value }).catch(() => {});
+$("#shrN").onclick = () => navigator.share({ title: document.title, text: shrEl.dataset.text + "\n#" + SHARE.tag + "\n" + $("#shrU").value }).catch(() => {});
 $("#shrC").onclick = () => { const u = $("#shrU"), done = t => { $("#shrC").textContent = t; };
   try { navigator.clipboard.writeText(u.value).then(() => done("コピーしました"), () => { u.select(); done("選んだ所をコピーしてください"); }); } catch (err) { u.select(); done("選んだ所をコピーしてください"); } };
 $("#bkL").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) openShare(BOOK.ev.find(x => x.d === b.dataset.s)); });
