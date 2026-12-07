@@ -1163,11 +1163,11 @@ $("#bkQ").addEventListener("input", () => { BOOK.pick = null; bookRender(); $("#
 $("#bkQ").addEventListener("keydown", e => { if (e.key === "Escape" && e.target.value) { e.stopPropagation(); e.preventDefault(); e.target.value = ""; BOOK.pick = null; bookRender(); } else if (e.key === "Enter") e.target.blur(); });   // Esc: まず検索を消す（もう一度で閉じる）。Enter: スマホのキーボードを閉じる
 $("#bkC").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; BOOK.pick = BOOK.pick === b.dataset.n ? null : b.dataset.n; bookRender(); $("#bkL").scrollTop = 0; });
 /* ---- この夜をシェア: X にポスト（文面とリンク入り）、ほかのアプリで送る（スマホの共有メニュー）、リンクをコピー。リンクを開くと、その夜から ---- */
-const SHARE = { url: "https://saltums.github.io/live-archive/apollo/", tag: "APOLLOBASE", venue: d => venueOf(d) };
+const SHARE = { url: "https://saltums.github.io/live-archive/apollo/s/?d=", tag: "APOLLOBASE", venue: d => venueOf(d) };   // リンクは小さな入口ページ（X がカードを読めるように。開くとこのページのその夜へ移る）
 const shrEl = $("#shr"), shrCut = (x, k) => x.length > k ? x.slice(0, k - 1) + "…" : x;
 function shareText(e) { const ps = []; let len = 0; for (const p of e.b || []) { if (ps.length && len + p.length > 40) break; ps.push(shrCut(p, 30)); len += p.length + 1; }   // X の字数に収まるように、出演者は前から入るだけ
-  return `${e.d.replace(/-/g, ".")} ${SHARE.venue(e.d)}${e.t ? "「" + shrCut(e.t, 30) + "」" : ""}\n${ps.length ? ps.join("／") + ((e.b || []).length > ps.length ? " ほか" : "") + "\n" : ""}この夜のライブハウスを3Dで歩けます`; }
-function openShare(e) { if (!e) return; const url = SHARE.url + "#d-" + e.d, text = shareText(e);
+  return `${e.d.replace(/-/g, ".")} ${SHARE.venue(e.d)}${e.t ? "「" + shrCut(e.t, 30) + "」" : ""}${ps.length ? "\n" + ps.join("／") + ((e.b || []).length > ps.length ? " ほか" : "") : ""}`; }
+function openShare(e) { if (!e) return; const url = SHARE.url + e.d, text = shareText(e);
   $("#shrT").innerHTML = bkEsc(text) + `\n<small>#${SHARE.tag}\n${bkEsc(url)}</small>`; $("#shrU").value = url; shrEl.dataset.text = text;
   $("#shrX").href = "https://x.com/intent/tweet?" + new URLSearchParams({ text, url, hashtags: SHARE.tag });
   $("#shrN").hidden = !navigator.share; $("#shrC").textContent = "リンクをコピー"; shrEl.hidden = false; keys.clear(); walkTo = null; $("#shrX").focus({ preventScroll: true }); }
