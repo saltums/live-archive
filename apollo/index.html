@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style></head><body><title>APOLLO BASE 3D</title>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="description" content="名古屋・新栄のライブハウス APOLLO BASE を3Dで歩けます。受付のスケジュール帳で、当時の公演の出演表も見られます。"><meta property="og:type" content="website"><meta property="og:site_name" content="名古屋ライブアーカイブ"><meta property="og:title" content="APOLLO BASE 3D"><meta property="og:description" content="名古屋・新栄のライブハウス APOLLO BASE を3Dで歩けます。受付のスケジュール帳で、当時の公演の出演表も見られます。"><meta property="og:url" content="https://saltums.github.io/live-archive/apollo/"><meta property="og:image" content="https://saltums.github.io/live-archive/apollo/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="APOLLO BASE の3Dのステージ"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;font-size:14px}[hidden]{display:none!important}</style></head><body><title>APOLLO BASE 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -56,6 +56,24 @@
   #book .ba{grid-column:3;grid-row:1 / 3;align-self:center;font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid #1c1712;background:none;color:#1c1712;cursor:pointer;text-decoration:none;white-space:nowrap}
   #book li.on .ba{background:#1c1712;color:#f8f3e8}
   #book .empty{padding:22px 8px;color:#6b6152}
+  #book .bx{grid-column:3;grid-row:1 / 3;align-self:center;display:flex;flex-direction:column;gap:5px}
+  #book .bx .ba{text-align:center;margin-top:0}
+  #book .bs{font:inherit;font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid #b9ad94;background:none;color:#4a4236;cursor:pointer;white-space:nowrap}
+  #book .bs:hover{border-color:#1c1712;color:#1c1712}
+  @media (max-width:520px){#book .bx{grid-row:auto;grid-column:2;flex-direction:row;justify-self:start;margin-top:5px}}
+  #shr{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);box-sizing:border-box;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+  #shr[hidden]{display:none}
+  #shr .sh{width:min(400px,100%);max-height:100%;overflow:auto;box-sizing:border-box;background:#efe8d6;color:#1c1712;border-radius:10px;border-top:6px solid #e8262b;padding:15px 16px 12px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;display:flex;flex-direction:column;gap:9px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+  #shr .sh>b{font-size:16px}
+  #shr p{margin:0;white-space:pre-line;background:#f8f3e8;border:1px solid #d6ccb6;border-radius:6px;padding:9px 11px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  #shr p small{color:#6b6152}
+  #shr .sx,#shr button{font:inherit;font-size:14px;font-weight:700;text-align:center;text-decoration:none;border-radius:999px;padding:9px 14px;cursor:pointer;border:1px solid #1c1712;background:none;color:#1c1712}
+  #shr .sx{background:#0f0f10;color:#fff;border-color:#0f0f10}
+  #shr .su{display:flex;gap:6px}
+  #shr .su input{flex:1;min-width:0;font:inherit;font-size:12px;padding:7px 10px;border:1px solid #b9ad94;border-radius:6px;background:#f8f3e8;color:#4a4236}
+  #shr .su button{font-size:12px;padding:7px 12px;font-weight:500;white-space:nowrap}
+  #shr .sq{border:0;font-weight:500;color:#6b6152;padding:4px}
+  #shr a:focus-visible,#shr button:focus-visible{outline:2px solid #e8262b;outline-offset:2px}
   #book .sr{flex:none;padding:10px 12px 0}
   #book .sr input{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:7px 12px;border:1px solid #b9ad94;border-radius:999px;background:#f8f3e8;color:#1c1712}
   #book .sr input:focus-visible{outline:2px solid #e8262b;outline-offset:1px}
@@ -136,11 +154,12 @@
   <div class="hd"><b>APOLLO BASE</b><span id="fps"></span></div>
   <div id="tip"></div>
   <div id="nd">—</div><div id="nt"></div><div id="nb"></div>
-  <div class="row"><button type="button" id="bnext">別の夜にする</button><span id="bmap" class="off" aria-disabled="true" title="いまは押せません">この夜の街を見る</span><button type="button" id="bhide" aria-expanded="true">たたむ</button></div>
+  <div class="row"><button type="button" id="bnext">別の夜にする</button><button type="button" id="bshare">この夜をシェア</button><span id="bmap" class="off" aria-disabled="true" title="いまは押せません">この夜の街を見る</span><button type="button" id="bhide" aria-expanded="true">たたむ</button></div>
   <div class="cr" id="cr">閉店間際（2019〜2022年）の写真・動画・来場者の記録から組んだ再現です。寸法と床の段・階段の形は、店内の3Dスキャンから（内装の細部は推測）。素材 Poly Haven（CC0）</div>
 </div>
 <div id="joy" hidden><i></i></div>
 <div id="how" hidden></div>
+<div id="shr" hidden role="dialog" aria-modal="true" aria-labelledby="shrH"><div class="sh"><b id="shrH">この夜をシェア</b><p id="shrT"></p><a id="shrX" class="sx" target="_blank" rel="noopener">X にポスト</a><button type="button" id="shrN" hidden>ほかのアプリで送る</button><div class="su"><input id="shrU" readonly aria-label="この夜のリンク"><button type="button" id="shrC">リンクをコピー</button></div><button type="button" id="shrQ" class="sq">閉じる</button></div></div>
 <div id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="bk"><header><b id="bkT">SCHEDULE</b><span id="bkS"></span><button type="button" id="bkX" aria-label="閉じる">×</button></header><div class="sr"><input id="bkQ" type="search" placeholder="出演者で探す（* と ? が使えます）" autocomplete="off" enterkeyhint="search" aria-label="出演者で探す。* は何文字でも、? は1文字"></div><div class="ch" id="bkC" role="group" aria-label="当たった出演者"></div><nav id="bkY" aria-label="年"></nav><div class="ms" id="bkM" role="group" aria-label="月"></div><ol id="bkL"></ol><div class="foot" id="bkF"></div></div></div>
 <div id="bar" hidden><button id="sw" type="button" title="iPhone の LiDAR で撮った、実物の店内の3Dスキャンに切り替える">実物のスキャン</button><button id="ov" type="button" hidden>上から見る</button><button id="q" type="button">画質: 高</button><a id="old" href="old.html">以前の3Dで歩く</a></div>
 </div>
@@ -1070,6 +1089,7 @@ const todayNight = () => { if (!EVENTS.length) return null; const n = new Date()
 setNight(fromHash() || todayNight() || pickNight());
 addEventListener("hashchange", () => { const e = fromHash(); if (e) setNight(e); });
 $("#bnext").addEventListener("click", () => setNight(pickNight()));
+$("#bshare").addEventListener("click", () => openShare(night));
 $("#bhide").addEventListener("click", () => { const off = $("#hud").classList.toggle("min"); $("#bhide").textContent = off ? "ひらく" : "たたむ"; $("#bhide").setAttribute("aria-expanded", String(!off)); });
 // 字体が読み込めたら、看板・幕・ポスターなどを描き直す
 Promise.all([document.fonts.load('700 100px "Oswald"'), document.fonts.load('500 30px "Oswald"'), document.fonts.load('700 40px "Zen Kaku Gothic New"', posterEv.map(e => e.b.slice(0, 3).join("") + e.t).join(""))]).then(() => redraws.forEach(f => f())).catch(() => {});
@@ -1089,7 +1109,7 @@ cv.addEventListener("pointerdown", e => { walkTo = null; if (over) { overDown(e)
 cv.addEventListener("pointermove", e => { if (over) { overMove(e); return; }
   if (joy && e.pointerId === joy.id) { const dx = e.clientX - joy.x, dy = e.clientY - joy.y, m = Math.hypot(dx, dy) || 1, k = Math.min(1, m / 46); joy.dx = dx / m * k; joy.dy = dy / m * k; knob.style.transform = `translate(${joy.dx * 30}px,${joy.dy * 30}px)`; return; }
   if (!drag || e.pointerId !== drag.id) return; yaw = drag.yaw + (e.clientX - drag.x) * .004; pitch = Math.max(-.8, Math.min(.6, drag.pitch + (e.clientY - drag.y) * .004)); });
-addEventListener("keydown", e => { if (bookOpen()) { if (e.key === "Escape") closeBook(); return; } if (/^(Arrow|Key[WASD])/.test(e.code)) { keys.add(e.code); walkTo = null; e.preventDefault(); } });
+addEventListener("keydown", e => { const sh = document.getElementById("shr"); if (sh && !sh.hidden) { if (e.key === "Escape") sh.hidden = true; return; } if (bookOpen()) { if (e.key === "Escape") closeBook(); return; } if (/^(Arrow|Key[WASD])/.test(e.code)) { keys.add(e.code); walkTo = null; e.preventDefault(); } });
 addEventListener("keyup", e => keys.delete(e.code)); addEventListener("blur", () => keys.clear());
 /* ---- 受付のスケジュール帳: 押すと、当時の出演表（年→月→日）が開く ---- */
 const BOOK = { ev: [], y: null, m: null,
@@ -1135,13 +1155,29 @@ function bookRender() { const ev = BOOK.ev, ys = [...new Set(ev.map(e => +e.d.sl
   $("#bkL").innerHTML = head + (rows.length ? rows.map((e, i) => { const wd = new Date(e.d + "T00:00:00").getDay(), sd = wd === 6 ? " sat" : wd === 0 ? " sun" : "";
     const bd = hit ? `<span class="bd s${sd}">${+e.d.slice(5, 7)}/${+e.d.slice(8)}<small>${e.d.slice(0, 4)}（${BK_WD[wd]}）</small></span>` : `<span class="bd${sd}">${+e.d.slice(8)}<small>${BK_WD[wd]}</small></span>`;
     return `<li class="${BOOK.isOn(e) ? "on" : ""}" data-i="${i}">${bd}<span class="bt">${bkEsc(e.t || "（公演名なし）")}</span>`
-      + `<span class="bp">${e.b && e.b.length ? e.b.map(nm => hit && hit(nm) ? `<mark>${bkEsc(nm)}</mark>` : bkEsc(nm)).join(" ／ ") : "出演 -"}${e.x ? `<br>${bkEsc(e.x)}` : ""}</span>${BOOK.act(e)}</li>`; }).join("")
+      + `<span class="bp">${e.b && e.b.length ? e.b.map(nm => hit && hit(nm) ? `<mark>${bkEsc(nm)}</mark>` : bkEsc(nm)).join(" ／ ") : "出演 -"}${e.x ? `<br>${bkEsc(e.x)}` : ""}</span><span class="bx">${BOOK.act(e)}<button type="button" class="bs" data-s="${e.d}">シェア</button></span></li>`; }).join("")
     : hit ? `<li class="empty">「${bkEsc(q)}」に当てはまる出演者は見つかりませんでした。* は何文字でも、? は1文字の代わりになります（例: *dog*、the*）</li>` : '<li class="empty">この月の記録はありません</li>');
   $("#bkL").querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const e = rows.find(r => r.d === b.dataset.d); if (e && BOOK.onAct) BOOK.onAct(b, e); });
   $("#bkF").textContent = hit ? "* は何文字でも、? は1文字の代わり。記号なしなら名前の一部で探します（全角半角・カタカナひらがなは区別しません）" : BOOK.foot(ev.length); }
 $("#bkQ").addEventListener("input", () => { BOOK.pick = null; bookRender(); $("#bkL").scrollTop = 0; $("#bkC").scrollLeft = 0; });
 $("#bkQ").addEventListener("keydown", e => { if (e.key === "Escape" && e.target.value) { e.stopPropagation(); e.preventDefault(); e.target.value = ""; BOOK.pick = null; bookRender(); } else if (e.key === "Enter") e.target.blur(); });   // Esc: まず検索を消す（もう一度で閉じる）。Enter: スマホのキーボードを閉じる
 $("#bkC").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; BOOK.pick = BOOK.pick === b.dataset.n ? null : b.dataset.n; bookRender(); $("#bkL").scrollTop = 0; });
+/* ---- この夜をシェア: X にポスト（文面とリンク入り）、ほかのアプリで送る（スマホの共有メニュー）、リンクをコピー。リンクを開くと、その夜から ---- */
+const SHARE = { url: "https://saltums.github.io/live-archive/apollo/", tag: "APOLLOBASE", venue: d => venueOf(d) };
+const shrEl = $("#shr"), shrCut = (x, k) => x.length > k ? x.slice(0, k - 1) + "…" : x;
+function shareText(e) { const ps = []; let len = 0; for (const p of e.b || []) { if (ps.length && len + p.length > 40) break; ps.push(shrCut(p, 30)); len += p.length + 1; }   // X の字数に収まるように、出演者は前から入るだけ
+  return `${e.d.replace(/-/g, ".")} ${SHARE.venue(e.d)}${e.t ? "「" + shrCut(e.t, 30) + "」" : ""}\n${ps.length ? ps.join("／") + ((e.b || []).length > ps.length ? " ほか" : "") + "\n" : ""}この夜のライブハウスを3Dで歩けます`; }
+function openShare(e) { if (!e) return; const url = SHARE.url + "#d-" + e.d, text = shareText(e);
+  $("#shrT").innerHTML = bkEsc(text) + `\n<small>#${SHARE.tag}\n${bkEsc(url)}</small>`; $("#shrU").value = url; shrEl.dataset.text = text;
+  $("#shrX").href = "https://x.com/intent/tweet?" + new URLSearchParams({ text, url, hashtags: SHARE.tag });
+  $("#shrN").hidden = !navigator.share; $("#shrC").textContent = "リンクをコピー"; shrEl.hidden = false; keys.clear(); walkTo = null; $("#shrX").focus({ preventScroll: true }); }
+const closeShare = () => { shrEl.hidden = true; };
+$("#shrQ").onclick = closeShare; shrEl.addEventListener("click", e => { if (e.target === shrEl) closeShare(); });
+$("#shrN").onclick = () => navigator.share({ title: document.title, text: shrEl.dataset.text + "\n#" + SHARE.tag, url: $("#shrU").value }).catch(() => {});
+$("#shrC").onclick = () => { const u = $("#shrU"), done = t => { $("#shrC").textContent = t; };
+  try { navigator.clipboard.writeText(u.value).then(() => done("コピーしました"), () => { u.select(); done("選んだ所をコピーしてください"); }); } catch (err) { u.select(); done("選んだ所をコピーしてください"); } };
+$("#bkL").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (b) openShare(BOOK.ev.find(x => x.d === b.dataset.s)); });
+
 $("#bkY").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (!b) return; BOOK.y = +b.dataset.y; BOOK.m = null; bookRender(); $("#bkL").scrollTop = 0; });
 $("#bkM").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b || b.disabled) return; BOOK.m = +b.dataset.m; bookRender(); $("#bkL").scrollTop = 0; });
 function openBook() { const d = BOOK.start(); BOOK.y = +d.slice(0, 4); BOOK.m = +d.slice(5, 7); bookEl.hidden = false; keys.clear(); walkTo = null; bookRender();
