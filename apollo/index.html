@@ -178,7 +178,7 @@
 <div id="sl" hidden role="dialog" aria-modal="true" aria-labelledby="slH"><div class="sh"><b id="slH"></b><span class="ss" id="slS"></span><ol id="slL"></ol><span class="ss" id="slN" hidden></span><a id="slA" target="_blank" rel="noopener"></a><div id="slP" hidden></div><button type="button" id="slQ">閉じる</button></div></div>
 <div id="shr" hidden role="dialog" aria-modal="true" aria-labelledby="shrH"><div class="sh"><b id="shrH">この夜をシェア</b><p id="shrT"></p><a id="shrX" class="sx" target="_blank" rel="noopener">X にポスト</a><button type="button" id="shrN" hidden>ほかのアプリで送る</button><div class="su"><input id="shrU" readonly aria-label="この夜のリンク"><button type="button" id="shrC">リンクをコピー</button></div><button type="button" id="shrQ" class="sq">閉じる</button></div></div>
 <div id="book" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div class="bk"><header><b id="bkT">SCHEDULE</b><span id="bkS"></span><button type="button" id="bkX" aria-label="閉じる">×</button></header><div class="sr"><input id="bkQ" type="search" placeholder="出演者で探す（* と ? が使えます）" autocomplete="off" enterkeyhint="search" aria-label="出演者で探す。* は何文字でも、? は1文字"></div><div class="ch" id="bkC" role="group" aria-label="当たった出演者"></div><nav id="bkY" aria-label="年"></nav><div class="ms" id="bkM" role="group" aria-label="月"></div><ol id="bkL"></ol><div class="foot" id="bkF"></div></div></div>
-<div id="bar" hidden><button id="sw" type="button" title="写真や動画から組んだ再現の3Dに戻る" hidden>再現に戻る</button><button id="ov" type="button" hidden>上から見る</button><button id="q" type="button">画質: 高</button><a id="old" href="old.html">以前の3Dで歩く</a></div>
+<div id="bar" hidden><button id="sw" type="button" title="写真や動画から組んだ再現の3Dに戻る" hidden>再現に戻る</button><button id="ov" type="button" hidden>上から見る</button><button id="snd" type="button" hidden aria-pressed="true">音: 小</button><button id="q" type="button">画質: 高</button><a id="old" href="old.html">以前の3Dで歩く</a></div>
 </div>
 
 <script type="module">
@@ -1500,15 +1500,44 @@ THREE.DefaultLoadingManager.onLoad = async () => { if (baked) return; baked = tr
   stepPool(0, { x: EYE.x, y: EYE.y, z: EYE.z, zones: NEIGH[camZone(EYE.x, EYE.z)] });
   setQ(high); lightSteps(1);
   $("#lmsg").textContent = "入口に着きました。APOLLO BASE は、この階段の下です。"; const b = $("#enter"); b.hidden = false; b.focus({ preventScroll: true });
-  b.onclick = () => { clearInterval(tkTimer); const l = $("#load"); l.classList.add("out"); $("#hud").hidden = false; $("#bar").hidden = false; setTimeout(() => l.remove(), 950);
+  b.onclick = () => { startBgm(); clearInterval(tkTimer); const l = $("#load"); l.classList.add("out"); $("#hud").hidden = false; $("#bar").hidden = false; setTimeout(() => l.remove(), 950);
     joyEl.hidden = !coarse; const how = $("#how"); how.hidden = false; how.textContent = coarse ? "左下のスティックで歩く・なぞって見回す・床をタップしても歩けます" : "W A S D / 矢印キーで歩く・ドラッグで見回す・床をクリックしても歩けます"; setTimeout(() => how.style.opacity = 0, 9000); setTimeout(() => { autoQ = { s: 0, n: 0, bad: 0, t: 0 }; }, 5000); nearStop(); if (location.hash === "#scan") setWorld("scan"); }; };
+/* ---- 店内に薄く流れる曲（real/bgm/ の2曲を交互に。曲名は出さない） ----
+   ホールの中でほんのり、扉の外の受付ではくぐもってようやく聞こえる程度。地上と階段の上では聞こえない */
+const BGM = { el: null, ctx: null, gain: null, lp: null, on: true, i: (Math.random() * 2) | 0, files: ["bgm/1.mp3", "bgm/2.mp3"] };
+window.__bgm = BGM;   // 確認用
+function startBgm() {
+  if (BGM.el) return;
+  try {
+    const el = BGM.el = new Audio(); el.preload = "auto";
+    const ctx = BGM.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaElementSource(el); BGM.lp = ctx.createBiquadFilter(); BGM.lp.type = "lowpass"; BGM.lp.frequency.value = 600;
+    BGM.gain = ctx.createGain(); BGM.gain.gain.value = 0; src.connect(BGM.lp).connect(BGM.gain).connect(ctx.destination);
+    const next = () => { el.src = BGM.files[BGM.i]; BGM.i = (BGM.i + 1) % BGM.files.length; el.play().catch(() => {}); };
+    el.addEventListener("ended", next);
+    el.addEventListener("error", () => { if (!BGM.ok) { $("#snd").hidden = true; } });   // 曲のファイルがない所（アーティファクトなど）では何もしない
+    el.addEventListener("playing", () => { BGM.ok = true; $("#snd").hidden = false; }, { once: true });
+    next();
+    document.addEventListener("visibilitychange", () => { if (document.hidden) ctx.suspend(); else if (BGM.on) ctx.resume(); });
+  } catch (e) { BGM.el = BGM.el || {}; }
+}
+function stepBgm() {
+  if (!BGM.gain) return;
+  const street = STOPS[0].p[1], under = STOPS[1].p[1], y = EYE.y;
+  const down = Math.max(0, Math.min(1, (street - y) / Math.max(.5, street - under)));   // 地上 0 → 階段の下 1
+  const hall = EYE.x > LK.x1 + .05 && y < under + 1.2;
+  const g = !BGM.on ? 0 : hall ? .085 : .024 * down * down, f = hall ? 4200 : 650;
+  const t = BGM.ctx.currentTime; BGM.gain.gain.setTargetAtTime(g, t, .6); BGM.lp.frequency.setTargetAtTime(f, t, .5);
+}
+$("#snd").onclick = () => { BGM.on = !BGM.on; const b = $("#snd"); b.textContent = BGM.on ? "音: 小" : "音: 切"; b.setAttribute("aria-pressed", String(BGM.on)); if (BGM.ctx) { if (BGM.on) BGM.ctx.resume(); stepBgm(); } };
+
 let skip = false;
 const frame = () => {
   if (!high && (skip = !skip)) return;
   const t = clock.getElapsedTime();
   if (move) { const k = Math.min(1, (performance.now() - move.t0) / 1400), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; EYE.lerpVectors(move.from, move.to, e); yaw = move.y0 + (move.y1 - move.y0) * e; pitch = move.p0 + (move.p1 - move.p0) * e; if (k >= 1) { move = null; nearStop(); } }
   if (world === "scan") {            // スキャンは、仕上げ(陰・にじみ)を通さずにそのまま描く
-    const dt = Math.min(.05, t - (stepPicks.last ?? t)); stepPicks.last = t; if (!over) walkStep(dt); pose(); renderer.setRenderTarget(null); renderer.render(scan.scene, camera);
+    const dt = Math.min(.05, t - (stepPicks.last ?? t)); stepPicks.last = t; if (!over) walkStep(dt); pose(); if (frames % 6 === 0) stepBgm(); renderer.setRenderTarget(null); renderer.render(scan.scene, camera);
     if (++frames % 30 === 0) { const n = performance.now(); $("#fps").textContent = Math.round(30000 / (n - last)) + " fps"; last = n; } return; }
   pose();
   L.forEach((l, i) => { l.intensity = l.userData.base ?? (l.userData.base = l.intensity); l.intensity = l.userData.base * (.8 + .14 * Math.sin(t * (.7 + i * .13) + i * 2.1)); });
@@ -1517,7 +1546,7 @@ const frame = () => {
   const dt = Math.min(.05, t - (stepPicks.last ?? t)); stepPicks.last = t; walkStep(dt); if (frames % 10 === 0) setZone(); stepPool(dt); watchQ(); stepPicks(dt, t); stepBeer(t); stepBook(t, dt);
   people.forEach(o => { if (!o.crowd) return; const b = Math.max(0, Math.sin(beat + o.ph)), r = o.react > t ? Math.min(1, (o.react - t) / .4) : 0; o.bob = b * o.amp + r * Math.abs(Math.sin(t * 9 + o.ph)) * .09;
     o.arms.forEach(a => { a.rx = a.raised ? a.base + Math.sin(beat * 2 + o.ph) * .16 : a.base + r * (2.7 - a.base); }); });
-  updatePicto();
+  updatePicto(); if (frames % 6 === 0) stepBgm();
   grade.uniforms.time.value = t % 10;
   composer.render();
   if (++frames % 30 === 0) { const n = performance.now(); $("#fps").textContent = Math.round(30000 / (n - last)) + " fps"; last = n; }
