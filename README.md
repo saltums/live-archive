@@ -15,3 +15,9 @@ GitHub Pages に置く公開サイト。設計は `system-map/設計_公開サ�
 - nights.json の出演は `acts`（[組の番号, 表示名] の表）への番号。`pages` は専用ページのある組（公開段階 full で slug のある組 → `artists/<slug>/`）、`alias` はほかの呼び名
 - 外からのリンク: `map.html?d=2016-05-22&v=crr&a=1263`（日付・ハコの key・組の番号。どれも省ける）。バンドのページ（band-sites/kit/build_site.py）は、地図にあるハコでの出演に「この夜の街を見る」を付ける
 - `bands.html`（バンドの棚）… 街の地図と並ぶ、組の側の入口。`town/nights.json` から組ごとの足あと（年ごとの帯）を数える。専用ページのある組（pages）は上にカードで出る。地図の「組・さがす」から行ける
+
+## APOLLO BASE（apollo/）
+
+- `apollo/index.html` … 歩ける3D。受付の本を押すと `apollo/archive/` が重なって開く（SiX-DOG の `real/` と同じ作り）
+- `apollo/archive/` … 公演記録の ARCHIVE。SiX-DOG ARCHIVE（six-dog の `docs/`）と同じ作りで、投稿・反応は持たない
+- 3D の `EVENTS` / `LINKS` を直したら `python -I -X utf8 apollo/archive/build.py` で ARCHIVE 側のデータも作り直す
