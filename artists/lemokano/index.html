@@ -750,7 +750,7 @@ const caret = `<svg class="ic caret" aria-hidden="true" viewBox="0 0 24 24"><pat
 const db = (date) => { const [y,m,d] = date.split('-'); return `<div class="db num"><span class="m">${+m}月</span><span class="d">${+d}</span><span class="y">${y}</span></div>`; };
 const short = t => { let s = t.split('。')[0]; if(s.length>22){ const i=s.indexOf('（'); if(i>5) s=s.slice(0,i); } if(s.length>24) s=s.slice(0,22)+'…'; return s; };
 /* ジャケット。R4 は両面で、曲ごとに1枚ずつ。先頭の1枚を一覧に出す */
-const JACKET = {R1:[['jacket/boku-no-cider.jpg','僕らのサイダー計画']],R2:[['jacket/bigbang-drive-2.jpg','BIGBANG DRIVE vol.2']],R3:[['jacket/working-dog.jpg','working dog']],R4:[['jacket/cynical-waltz.jpg','シニカルワルツ'],['jacket/synchro-city.jpg','シンクロシティ']],R5:[['jacket/shinkai.jpg','深海より哀を込めて']]};
+const JACKET = {R1:[['jacket/boku-no-cider.jpg','僕らのサイダー計画']],R2:[['jacket/bigbang-drive-2.jpg','BIGBANG DRIVE vol.2']],R3:[['jacket/working-dog.jpg','working dog']],R4:[['jacket/cynical-waltz.jpg','シニカルワルツ'],['jacket/synchro-city.jpg','シンクロシティ']],R5:[['jacket/shinkai.jpg','深海より哀を込めて']],R6:[['jacket/suisei.jpg','水性']]};
 const face = (r,size) => JACKET[r.id] ? `<div class="face jk"><img src="${JACKET[r.id][0][0]}" alt="${JACKET[r.id][0][1]}のジャケット"></div>` : `<div class="face f-${r.type}">${ic(RTYPE_ICON[r.type], size||'xl')}</div>`;
 
 const SECTIONS = meta.sections || [];
