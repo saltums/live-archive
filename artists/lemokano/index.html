@@ -634,7 +634,8 @@ header.site.mini .infopanel{top:40px}
 </style>
 </head>
 <body>
-<a href="../../" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:50;background:#18181a;color:#fff;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)">← ライブハウスとバンドの記録</a>
+<a href="../../" style="position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:50;background:#18181a;color:#fff;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)">← ライブハウスとバンドの記録</a><script>/* 作品集から来た人(?from=works)は、戻り先を作品集にする */
+if (new URLSearchParams(location.search).get("from") === "works") { const a = document.currentScript.previousElementSibling; a.href = "https://saltums.github.io/"; a.textContent = "← 作品集"; }</script>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
 <symbol id="i-guitar" viewBox="0 0 24 24"><circle cx="8.5" cy="15.5" r="5.5"/><circle cx="8.5" cy="15.5" r="1.4"/><path d="M12.4 11.6 19.5 4.5M18 3l3 3"/></symbol>
