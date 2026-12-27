@@ -148,8 +148,8 @@
 <div id="arc" hidden role="dialog" aria-modal="true" aria-label="APOLLO BASE ARCHIVE"><button type="button" id="arcX">× 3Dに戻る</button><iframe title="APOLLO BASE ARCHIVE" data-src="archive/"></iframe></div>
 <div id="gr" hidden role="region" aria-label="楽屋にいる出演者"><button type="button" class="gc" id="grX" aria-label="閉じる">×</button><h2 id="grH">楽屋にいる、この夜の出演者</h2><div id="grL"></div><div class="gf">公式リンクは、2026年12月に開けることを確かめたものだけ。見つからなかった組は名前だけです。</div></div>
 <div id="bar" hidden><a id="back" href="archive/#venue">× 出る</a><button id="sw" type="button" title="写真や動画から組んだ再現の3Dに戻る" hidden>再現に戻る</button><button id="ov" type="button" hidden>上から見る</button><button id="snd" type="button" hidden aria-pressed="true">音 ON</button><button id="q" type="button">画質: 高</button></div>
-<script>/* 作品集から来た人(?from=works)は、「× 出る」で作品集へ戻す */
-if (new URLSearchParams(location.search).get("from") === "works") document.getElementById("back").href = "https://saltums.github.io/";</script>
+<script>/* 作品集から来た人(?from=works)には、「× 出る」の代わりに「← 作品集」を出す */
+if (new URLSearchParams(location.search).get("from") === "works") { const b = document.getElementById("back"); b.href = "https://saltums.github.io/#apollo"; b.textContent = "← 作品集"; }</script>
 </div>
 
 <script type="module">
